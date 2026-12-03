@@ -46,6 +46,44 @@
 
     a{color:inherit}
 
+    /* SIMPLE CLIENT-SIDE PASSWORD GATE */
+    .hub-app{display:none}
+    body.is-unlocked .hub-app{display:flex;flex-direction:column;min-height:100vh}
+
+    .lock-screen{
+      position:fixed;inset:0;z-index:9999;
+      display:flex;align-items:center;justify-content:center;
+      padding:22px;
+      background:radial-gradient(ellipse 70% 55% at 50% 20%,rgba(37,53,73,.38),transparent 72%),#080d14;
+    }
+    .lock-panel{
+      width:min(100%,390px);padding:34px 30px 28px;
+      border:1px solid #263444;border-radius:20px;
+      background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 55%),#101722;
+      box-shadow:0 28px 90px rgba(0,0,0,.42);text-align:center;
+    }
+    .lock-symbol{
+      width:54px;height:54px;display:grid;place-items:center;margin:0 auto 18px;
+      border:1px solid #344354;border-radius:16px;background:#151f2b;
+      color:var(--accent);font-size:23px;
+    }
+    .lock-title{margin:0;color:var(--text);font-size:27px;font-weight:900;letter-spacing:-.055em}
+    .lock-description{margin:9px 0 24px;color:var(--muted);font-size:12px;line-height:1.6}
+    .lock-form{display:flex;flex-direction:column;gap:11px}
+    .lock-input{
+      width:100%;height:45px;padding:0 14px;border:1px solid #2c3a4b;border-radius:10px;
+      outline:none;background:#0b121b;color:var(--text);font:inherit;font-size:13px;
+    }
+    .lock-input:focus{border-color:#82964a;box-shadow:0 0 0 3px rgba(216,255,53,.07)}
+    .unlock-button{
+      height:44px;border:0;border-radius:10px;background:var(--accent);color:#080d14;
+      font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:transform .18s ease,filter .18s ease;
+    }
+    .unlock-button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+    .lock-error{min-height:16px;margin:0;color:#ff8585;font-size:11px}
+    .lock-credit{margin-top:21px;color:#647286;font-size:9px}
+    @media(max-width:430px){.lock-panel{padding:30px 22px 24px}}
+
     /* =========================
        HEADER / HERO
        ========================= */
@@ -622,6 +660,24 @@
 
 <body>
 
+  <!-- PASSWORD GATE -->
+  <section class="lock-screen" id="lockScreen" aria-labelledby="lockTitle">
+    <div class="lock-panel">
+      <div class="lock-symbol" aria-hidden="true">🔒</div>
+      <h1 class="lock-title" id="lockTitle">WEB HUB</h1>
+      <p class="lock-description">Enter your password to access the website.</p>
+      <form class="lock-form" id="unlockForm">
+        <input class="lock-input" id="hubPassword" type="password" placeholder="Enter password"
+          autocomplete="current-password" aria-label="Password" required>
+        <button class="unlock-button" type="submit">Unlock WEB HUB →</button>
+        <p class="lock-error" id="lockError" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="lock-credit">© 2026 WEB HUB · Hendri Septian</div>
+    </div>
+  </section>
+
+  <div class="hub-app" id="hubApp">
+
   <!-- HEADER / HERO -->
   <header class="site-header">
 
@@ -804,7 +860,7 @@
 
           <a
             class="open"
-            href="https://hendriseptian.github.io/asset-register-extractor/index.html"
+            href="https://hendriseptian.github.io/asset-register-extractor/dashboard.html"
             target="_blank"
             rel="noopener"
           >
@@ -865,7 +921,44 @@
   </footer>
 
 
+  </div><!-- /hub-app -->
+
   <script>
+    /*
+      CHANGE THIS VALUE before publishing:
+      Replace GANTI_PASSWORD_ANDA with the password you choose.
+      This is a simple client-side gate, not secure authentication.
+    */
+    const HUB_PASSWORD = "tianbelle696";
+    const UNLOCK_SESSION_KEY = "webHubUnlocked";
+
+    const lockScreen = document.getElementById("lockScreen");
+    const unlockForm = document.getElementById("unlockForm");
+    const passwordInput = document.getElementById("hubPassword");
+    const lockError = document.getElementById("lockError");
+
+    function unlockHub(){
+      document.body.classList.add("is-unlocked");
+      lockScreen.style.display = "none";
+      sessionStorage.setItem(UNLOCK_SESSION_KEY, "true");
+    }
+
+    if(sessionStorage.getItem(UNLOCK_SESSION_KEY) === "true"){
+      unlockHub();
+    }
+
+    unlockForm.addEventListener("submit", function(event){
+      event.preventDefault();
+      if(passwordInput.value === HUB_PASSWORD){
+        lockError.textContent = "";
+        unlockHub();
+      }else{
+        lockError.textContent = "Incorrect password. Please try again.";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    });
+
     const input = document.getElementById("searchInput");
     const cards = [...document.querySelectorAll(".card")];
     const count = document.getElementById("projectCount");
