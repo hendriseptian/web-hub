@@ -457,6 +457,34 @@
       background:#fff;
     }
 
+    .card-actions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .open-direct{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      min-width:68px;
+      background:#111c29;
+      color:#e8eef6;
+      border:1px solid #405268;
+    }
+
+    .open-direct:hover{
+      background:#1b2b3d;
+      border-color:#71869d;
+      color:#fff;
+    }
+
+    @media(max-width:430px){
+      .card-actions{gap:6px}
+      .card-actions .open{padding:8px 10px;font-size:9px}
+    }
+
     .empty{
       display:none;
       margin-top:16px;
@@ -884,7 +912,7 @@
         data-icon="🤖" data-desc="Transform online videos into structured insights, summaries, and useful information."
         data-tech="Python|FastAPI|Cloudflare AI" data-features="Video summarization|AI-powered insights|Structured output|Web interface">
         <div class="project-preview"><span class="preview-label">AI TOOL</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>VIDEO SUMMARY</span></div><div class="preview-line"></div><div class="preview-content"><div class="preview-block wide"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
-        <div class="project-card-body"><div class="project-title-row"><div class="icon">🤖</div><div class="name">AI Video Summarizer</div></div><div class="desc">Transform online videos into structured insights.</div><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Cloudflare AI</span></div><div class="card-bottom"><span class="type">AI · AUTOMATION</span><button class="open" type="button">Details ↗</button></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">🤖</div><div class="name">AI Video Summarizer</div></div><div class="desc">Transform online videos into structured insights.</div><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Cloudflare AI</span></div><div class="card-bottom"><span class="type">AI · AUTOMATION</span><div class="card-actions"><a class="open open-direct" href="https://hendriseptian.github.io/ai-video-summarizer/" target="_blank" rel="noopener">↗ Open</a><button class="open" type="button">Details ↗</button></div></div></div>
       </article>
 
       <article class="card" tabindex="0" role="button" data-category="Portfolio" data-name="Engineering Portfolio"
@@ -893,7 +921,7 @@
         data-icon="⚙️" data-desc="A professional portfolio presenting mechanical engineering experience, projects, skills, and technical work."
         data-tech="Mechanical Engineering|CAD|Design" data-features="Professional profile|Engineering projects|Technical skills|Career portfolio">
         <div class="project-preview" style="background:linear-gradient(135deg,#233143,#182b30)"><span class="preview-label">PORTFOLIO</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>ENGINEERING PORTFOLIO</span></div><div class="preview-content"><div class="preview-block" style="height:47px"></div><div class="preview-block"></div><div class="preview-block wide"></div></div></div></div>
-        <div class="project-card-body"><div class="project-title-row"><div class="icon">⚙️</div><div class="name">Engineering Portfolio</div></div><div class="desc">Mechanical engineering portfolio, projects, skills, and professional work.</div><div class="tech-tags"><span class="tech-tag">Mechanical</span><span class="tech-tag">CAD</span><span class="tech-tag">Design</span></div><div class="card-bottom"><span class="type">PORTFOLIO</span><button class="open" type="button">Details ↗</button></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">⚙️</div><div class="name">Engineering Portfolio</div></div><div class="desc">Mechanical engineering portfolio, projects, skills, and professional work.</div><div class="tech-tags"><span class="tech-tag">Mechanical</span><span class="tech-tag">CAD</span><span class="tech-tag">Design</span></div><div class="card-bottom"><span class="type">PORTFOLIO</span><div class="card-actions"><a class="open open-direct" href="https://hendriseptian.github.io/engineering-portfolio/" target="_blank" rel="noopener">↗ Open</a><button class="open" type="button">Details ↗</button></div></div></div>
       </article>
 
       <article class="card" tabindex="0" role="button" data-category="Engineering" data-name="PDF → DWG"
@@ -902,7 +930,7 @@
         data-icon="📐" data-desc="Convert technical drawing PDFs into editable CAD files for engineering workflows."
         data-tech="Python|PyMuPDF|ezdxf|CAD" data-features="PDF processing|Vector extraction|DXF conversion|CAD workflow">
         <div class="project-preview" style="background:linear-gradient(130deg,#302b42,#172b39)"><span class="preview-label">ENGINEERING TOOL</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>PDF TO CAD</span></div><div class="preview-content"><div class="preview-block wide" style="height:43px;background:repeating-linear-gradient(0deg,#203b4b 0 1px,transparent 1px 8px)"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
-        <div class="project-card-body"><div class="project-title-row"><div class="icon">📐</div><div class="name">PDF → DWG</div></div><div class="desc">Convert technical drawing PDFs into editable CAD files.</div><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">PyMuPDF</span><span class="tech-tag">ezdxf</span></div><div class="card-bottom"><span class="type">ENGINEERING · TOOL</span><button class="open" type="button">Details ↗</button></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">📐</div><div class="name">PDF → DWG</div></div><div class="desc">Convert technical drawing PDFs into editable CAD files.</div><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">PyMuPDF</span><span class="tech-tag">ezdxf</span></div><div class="card-bottom"><span class="type">ENGINEERING · TOOL</span><div class="card-actions"><a class="open open-direct" href="https://hendriseptian.github.io/pdf-to-dwg/" target="_blank" rel="noopener">↗ Open</a><button class="open" type="button">Details ↗</button></div></div></div>
       </article>
 
       <article class="card" tabindex="0" role="button" data-category="Personal" data-name="Personal Storage"
@@ -911,7 +939,7 @@
         data-icon="🗄️" data-desc="Private file storage for personal documents, project files, and a structured digital archive."
         data-tech="Cloudflare|D1|KV|Telegram" data-features="Private file storage|Folder management|Telegram sync|File archive">
         <div class="project-preview" style="background:linear-gradient(130deg,#332d49,#172a37)"><span class="preview-label">PERSONAL STORAGE</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>MY FILES</span></div><div class="preview-content"><div class="preview-block"></div><div class="preview-block"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
-        <div class="project-card-body"><div class="project-title-row"><div class="icon">🗄️</div><div class="name">Personal Storage</div></div><div class="desc">Private file storage for personal documents and project files.</div><div class="tech-tags"><span class="tech-tag">Cloudflare</span><span class="tech-tag">D1</span><span class="tech-tag">Telegram</span></div><div class="card-bottom"><span class="type">PERSONAL · STORAGE</span><button class="open" type="button">Details ↗</button></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">🗄️</div><div class="name">Personal Storage</div></div><div class="desc">Private file storage for personal documents and project files.</div><div class="tech-tags"><span class="tech-tag">Cloudflare</span><span class="tech-tag">D1</span><span class="tech-tag">Telegram</span></div><div class="card-bottom"><span class="type">PERSONAL · STORAGE</span><div class="card-actions"><a class="open open-direct" href="https://hendriseptian.github.io/personal-storage/" target="_blank" rel="noopener">↗ Open</a><button class="open" type="button">Details ↗</button></div></div></div>
       </article>
 
       <article class="card" tabindex="0" role="button" data-category="Engineering" data-name="Asset Register Extractor"
@@ -920,7 +948,7 @@
         data-icon="📋" data-desc="Extract and organize engineering asset register data from technical documents."
         data-tech="AI / OCR|Gemini|Cloudflare" data-features="Document extraction|OCR processing|Asset register mapping|Excel export">
         <div class="project-preview" style="background:linear-gradient(130deg,#3a3026,#1a2d39)"><span class="preview-label">ENGINEERING · AI</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>ASSET REGISTER</span></div><div class="preview-content"><div class="preview-block wide" style="height:13px"></div><div class="preview-block wide" style="height:27px;background:repeating-linear-gradient(90deg,#233e4b 0 1px,transparent 1px 34px)"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
-        <div class="project-card-body"><div class="project-title-row"><div class="icon">📋</div><div class="name">Asset Register Extractor</div></div><div class="desc">Extract and organize engineering asset register data from technical documents.</div><div class="tech-tags"><span class="tech-tag">AI / OCR</span><span class="tech-tag">Gemini</span><span class="tech-tag">Cloudflare</span></div><div class="card-bottom"><span class="type">ENGINEERING · AI TOOL</span><button class="open" type="button">Details ↗</button></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">📋</div><div class="name">Asset Register Extractor</div></div><div class="desc">Extract and organize engineering asset register data from technical documents.</div><div class="tech-tags"><span class="tech-tag">AI / OCR</span><span class="tech-tag">Gemini</span><span class="tech-tag">Cloudflare</span></div><div class="card-bottom"><span class="type">ENGINEERING · AI TOOL</span><div class="card-actions"><a class="open open-direct" href="https://hendriseptian.github.io/asset-register-extractor/dashboard.html" target="_blank" rel="noopener">↗ Open</a><button class="open" type="button">Details ↗</button></div></div></div>
       </article>
     </section>
 
