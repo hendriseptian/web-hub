@@ -1009,7 +1009,7 @@
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");
       context.font = style.font;
-      const bulletWidth = context.measureText("\\u2022").width;
+      const bulletWidth = context.measureText("•").width;
       const letterSpacing = style.letterSpacing === "normal" ? 0 : (parseFloat(style.letterSpacing) || 0);
       return {
         left: parseFloat(style.paddingLeft) || 14,
