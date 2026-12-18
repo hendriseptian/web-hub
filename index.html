@@ -73,13 +73,16 @@
     .lock-input-wrap{position:relative;width:100%}
     .lock-input{
       display:block;width:100%;height:45px;padding:0 14px;border:1px solid #2c3a4b;border-radius:10px;
-      outline:none;background:#0b121b;color:transparent;caret-color:var(--accent);font:inherit;font-size:13px;
+      outline:none;background:#0b121b;color:transparent;caret-color:transparent;font:inherit;font-size:13px;
       position:relative;z-index:1;
     }
     .lock-input::placeholder{color:#687689}
     .lock-input:focus{border-color:#82964a;box-shadow:0 0 0 3px rgba(216,255,53,.07)}
-    .lock-input-mask{position:absolute;z-index:2;left:14px;top:0;height:45px;display:flex;align-items:center;gap:7px;pointer-events:none}
-    .lock-input-dot{width:6px;height:6px;border-radius:50%;background:#f4f7fb;flex:none;box-shadow:0 0 3px rgba(255,255,255,.18)}
+    .lock-input-mask{position:absolute;z-index:2;inset:0;pointer-events:none}
+    .lock-input-dot{position:absolute;top:50%;width:6px;height:6px;transform:translateY(-50%);border-radius:50%;background:#f4f7fb;box-shadow:0 0 3px rgba(255,255,255,.18)}
+    .lock-input-caret{position:absolute;top:50%;width:1px;height:15px;transform:translateY(-50%);background:var(--accent);opacity:0}
+    .lock-input:focus + .lock-input-mask .lock-input-caret{opacity:1;animation:lockCaretBlink 1s steps(2,start) infinite}
+    @keyframes lockCaretBlink{to{visibility:hidden}}
     .unlock-button{
       position:relative;z-index:1;height:44px;border:0;border-radius:10px;background:var(--accent);color:#080d14;
       font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:transform .18s ease,filter .18s ease;
@@ -1001,16 +1004,42 @@
     let loginAnimations = [];
     let loginAnimationTimers = [];
 
+    function getPasswordCharacterMetrics(){
+      const style = getComputedStyle(passwordInput);
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      context.font = style.font;
+      const bulletWidth = context.measureText("\\u2022").width;
+      const letterSpacing = style.letterSpacing === "normal" ? 0 : (parseFloat(style.letterSpacing) || 0);
+      return {
+        left: parseFloat(style.paddingLeft) || 14,
+        advance: bulletWidth + letterSpacing,
+        bulletWidth
+      };
+    }
+
     function renderPasswordDots(){
       passwordMask.innerHTML = "";
+      const metrics = getPasswordCharacterMetrics();
       for(let i = 0; i < passwordInput.value.length; i++){
         const dot = document.createElement("span");
         dot.className = "lock-input-dot";
+        dot.style.left = (metrics.left + i * metrics.advance + (metrics.bulletWidth - 6) / 2) + "px";
         passwordMask.appendChild(dot);
       }
+      const caret = document.createElement("span");
+      caret.className = "lock-input-caret";
+      const caretIndex = passwordInput.selectionStart ?? passwordInput.value.length;
+      caret.style.left = (metrics.left + caretIndex * metrics.advance) + "px";
+      passwordMask.appendChild(caret);
     }
 
     passwordInput.addEventListener("input", renderPasswordDots);
+    passwordInput.addEventListener("keyup", renderPasswordDots);
+    passwordInput.addEventListener("click", renderPasswordDots);
+    passwordInput.addEventListener("select", renderPasswordDots);
+    passwordInput.addEventListener("focus", renderPasswordDots);
+    passwordInput.addEventListener("blur", renderPasswordDots);
 
     function clearLoginAnimation(){
       loginAnimations.forEach(animation => animation.cancel());
@@ -1028,7 +1057,7 @@
 
       const panelRect = document.querySelector(".lock-panel").getBoundingClientRect();
       const buttonRect = unlockButton.getBoundingClientRect();
-      const dots = [...passwordMask.children];
+      const dots = [...passwordMask.querySelectorAll(".lock-input-dot")];
       const buttonLeft = buttonRect.left - panelRect.left;
       const buttonTop = buttonRect.top - panelRect.top;
       const buttonRight = buttonLeft + buttonRect.width;
