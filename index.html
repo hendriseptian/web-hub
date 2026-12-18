@@ -70,15 +70,26 @@
     .lock-title{margin:0;color:var(--text);font-size:27px;font-weight:900;letter-spacing:-.055em}
     .lock-description{margin:9px 0 24px;color:var(--muted);font-size:12px;line-height:1.6}
     .lock-form{display:flex;flex-direction:column;gap:11px}
+    .lock-input-wrap{position:relative;width:100%}
     .lock-input{
-      width:100%;height:45px;padding:0 14px;border:1px solid #2c3a4b;border-radius:10px;
-      outline:none;background:#0b121b;color:var(--text);font:inherit;font-size:13px;
+      display:block;width:100%;height:45px;padding:0 14px;border:1px solid #2c3a4b;border-radius:10px;
+      outline:none;background:#0b121b;color:transparent;caret-color:var(--accent);font:inherit;font-size:13px;
+      position:relative;z-index:1;
     }
+    .lock-input::placeholder{color:#687689}
     .lock-input:focus{border-color:#82964a;box-shadow:0 0 0 3px rgba(216,255,53,.07)}
+    .lock-input-mask{position:absolute;z-index:2;left:14px;top:0;height:45px;display:flex;align-items:center;gap:7px;pointer-events:none}
+    .lock-input-dot{width:6px;height:6px;border-radius:50%;background:#f4f7fb;flex:none;box-shadow:0 0 3px rgba(255,255,255,.18)}
     .unlock-button{
-      height:44px;border:0;border-radius:10px;background:var(--accent);color:#080d14;
+      position:relative;z-index:1;height:44px;border:0;border-radius:10px;background:var(--accent);color:#080d14;
       font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:transform .18s ease,filter .18s ease;
     }
+    .lock-particles{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}
+    .lock-particle{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;
+      background:radial-gradient(circle at 30% 25%,#fff 0%,#f1f3f7 58%,#adb7c4 100%);
+      box-shadow:0 1px 3px rgba(0,0,0,.55),0 0 4px rgba(255,255,255,.28);will-change:transform,opacity}
+    .lock-panel{position:relative;isolation:isolate;overflow:visible}
+    .lock-error{transition:color .2s ease}
     .unlock-button:hover{transform:translateY(-1px);filter:brightness(1.06)}
     .lock-error{min-height:16px;margin:0;color:#ff8585;font-size:11px}
     .lock-credit{margin-top:21px;color:#647286;font-size:9px}
@@ -667,11 +678,15 @@
       <h1 class="lock-title" id="lockTitle">WEB HUB</h1>
       <p class="lock-description">Enter your password to access the website.</p>
       <form class="lock-form" id="unlockForm">
-        <input class="lock-input" id="hubPassword" type="password" placeholder="Enter password"
-          autocomplete="current-password" aria-label="Password" required>
-        <button class="unlock-button" type="submit">Unlock WEB HUB →</button>
+        <div class="lock-input-wrap">
+          <input class="lock-input" id="hubPassword" type="password" placeholder="Enter password"
+            autocomplete="current-password" aria-label="Password" required>
+          <span class="lock-input-mask" id="passwordMask" aria-hidden="true"></span>
+        </div>
+        <button class="unlock-button" id="unlockButton" type="submit">Unlock WEB HUB →</button>
         <p class="lock-error" id="lockError" role="alert" aria-live="polite"></p>
       </form>
+      <div class="lock-particles" id="lockParticles" aria-hidden="true"></div>
       <div class="lock-credit">© 2026 WEB HUB · Hendri Septian</div>
     </div>
   </section>
@@ -979,15 +994,101 @@
       unlockHub();
     }
 
+    const passwordMask = document.getElementById("passwordMask");
+    const unlockButton = document.getElementById("unlockButton");
+    const lockParticles = document.getElementById("lockParticles");
+    let loginAnimationRunning = false;
+    let loginAnimations = [];
+    let loginAnimationTimers = [];
+
+    function renderPasswordDots(){
+      passwordMask.innerHTML = "";
+      for(let i = 0; i < passwordInput.value.length; i++){
+        const dot = document.createElement("span");
+        dot.className = "lock-input-dot";
+        passwordMask.appendChild(dot);
+      }
+    }
+
+    passwordInput.addEventListener("input", renderPasswordDots);
+
+    function clearLoginAnimation(){
+      loginAnimations.forEach(animation => animation.cancel());
+      loginAnimations = [];
+      loginAnimationTimers.forEach(timer => clearTimeout(timer));
+      loginAnimationTimers = [];
+      lockParticles.innerHTML = "";
+    }
+
+    function playWrongPasswordAnimation(){
+      if(loginAnimationRunning) return;
+      loginAnimationRunning = true;
+      clearLoginAnimation();
+      lockError.textContent = "Incorrect password. Please try again.";
+
+      const panelRect = document.querySelector(".lock-panel").getBoundingClientRect();
+      const buttonRect = unlockButton.getBoundingClientRect();
+      const dots = [...passwordMask.children];
+      const buttonLeft = buttonRect.left - panelRect.left;
+      const buttonTop = buttonRect.top - panelRect.top;
+      const buttonRight = buttonLeft + buttonRect.width;
+      const panelBottom = panelRect.height - 3;
+      const landingY = buttonTop - 3;
+      const rollSpeed = 190;
+      let longestAnimation = 0;
+
+      dots.forEach(dot => {
+        const rect = dot.getBoundingClientRect();
+        const startX = rect.left - panelRect.left + rect.width / 2 - 3;
+        const startY = rect.top - panelRect.top + rect.height / 2 - 3;
+        const endX = buttonRight - 3;
+        const rollDistance = Math.max(0, endX - startX);
+        const rollDuration = rollDistance / rollSpeed * 1000;
+        const fallDuration = Math.max(450, (panelBottom - landingY) / 260 * 1000);
+        const totalDuration = 480 + rollDuration + fallDuration;
+
+        const particle = document.createElement("span");
+        particle.className = "lock-particle";
+        lockParticles.appendChild(particle);
+
+        const rollEnd = 480 + rollDuration;
+        const fallEnd = rollEnd + fallDuration;
+        const keyframes = [
+          { transform: `translate3d(${startX}px,${startY}px,0)`, opacity: 1, offset: 0 },
+          { transform: `translate3d(${startX}px,${landingY}px,0)`, opacity: 1, offset: 480 / totalDuration },
+          { transform: `translate3d(${endX}px,${landingY}px,0) rotate(520deg)`, opacity: 1, offset: rollEnd / totalDuration },
+          { transform: `translate3d(${endX + 2}px,${landingY + (panelBottom - landingY) * .52}px,0) rotate(760deg)`, opacity: 1, offset: (rollEnd + fallDuration * .72) / totalDuration },
+          { transform: `translate3d(${endX + 5}px,${panelBottom + 16}px,0) rotate(980deg) scale(.45)`, opacity: 0, offset: 1 }
+        ];
+        const animation = particle.animate(keyframes, {
+          duration: totalDuration,
+          easing: "linear",
+          fill: "forwards"
+        });
+        loginAnimations.push(animation);
+        longestAnimation = Math.max(longestAnimation, totalDuration);
+      });
+
+      passwordInput.value = "";
+      renderPasswordDots();
+
+      loginAnimationTimers.push(setTimeout(() => {
+        loginAnimationRunning = false;
+        lockParticles.innerHTML = "";
+        loginAnimations = [];
+        passwordInput.focus();
+      }, longestAnimation + 120));
+    }
+
     unlockForm.addEventListener("submit", function(event){
       event.preventDefault();
+      if(loginAnimationRunning) return;
       if(passwordInput.value === HUB_PASSWORD){
+        clearLoginAnimation();
         lockError.textContent = "";
         unlockHub();
       }else{
-        lockError.textContent = "Incorrect password. Please try again.";
-        passwordInput.value = "";
-        passwordInput.focus();
+        playWrongPasswordAnimation();
       }
     });
 
