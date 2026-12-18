@@ -537,6 +537,66 @@
     }
 
     /* =========================
+       PROJECT SHOWCASE V2
+       ========================= */
+    .project-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:-3px 0 20px}
+    .project-filters{display:flex;gap:7px;flex-wrap:wrap}
+    .filter-chip{border:1px solid var(--border);border-radius:999px;padding:8px 12px;background:#0d141e;color:#aab6c5;font:inherit;font-size:10px;cursor:pointer;transition:.18s ease}
+    .filter-chip:hover{border-color:#758b3c;color:#fff}
+    .filter-chip.active{background:var(--accent);border-color:var(--accent);color:#101609;font-weight:850}
+    .grid .card{min-height:0;padding:0;justify-content:flex-start;cursor:pointer}
+    .project-preview{height:145px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a2a39,#101722);border-bottom:1px solid var(--border)}
+    .project-preview::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(16,23,34,.72));pointer-events:none}
+    .preview-window{position:absolute;inset:13px 17px 0;border:1px solid #3b4b5e;border-bottom:0;border-radius:8px 8px 0 0;background:#0b131d;overflow:hidden;transition:transform .3s ease}
+    .card:hover .preview-window{transform:translateY(-4px) scale(1.025)}
+    .preview-bar{height:17px;background:#182433;border-bottom:1px solid #2b3a4c;display:flex;align-items:center;gap:4px;padding:0 8px}
+    .preview-bar i{width:5px;height:5px;border-radius:50%;background:#77879a}
+    .preview-bar span{font-size:7px;color:#a6b3c2;margin-left:5px;letter-spacing:.04em}
+    .preview-content{padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+    .preview-block{height:28px;border:1px solid #2b3c4e;border-radius:4px;background:linear-gradient(135deg,#1d3040,#152332)}
+    .preview-block.wide{grid-column:1/-1;height:35px}
+    .preview-line{height:5px;width:48%;border-radius:5px;background:var(--accent);margin:2px 0 4px}
+    .preview-label{position:absolute;z-index:2;right:10px;top:10px;padding:5px 7px;border:1px solid #475667;border-radius:5px;background:#08111bd9;color:#dce5ee;font-size:8px;font-weight:800;letter-spacing:.07em}
+    .project-card-body{padding:15px 16px 14px;display:flex;flex-direction:column;flex:1}
+    .project-title-row{display:flex;align-items:center;gap:9px}
+    .project-title-row .icon{width:34px;height:34px;border-radius:9px;font-size:17px;flex:none}
+    .project-title-row .name{margin:0;font-size:15px}
+    .project-card-body .desc{min-height:40px;margin-top:9px;font-size:11px}
+    .tech-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+    .tech-tag{padding:4px 7px;border-radius:5px;background:#1a2735;color:#b7c4d2;font-size:8px}
+    .project-card-body .card-bottom{margin-top:14px;padding-top:11px}
+    .open{cursor:pointer;border:0}
+    .empty{grid-column:1/-1}
+    .project-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,11,.82);backdrop-filter:blur(7px)}
+    .project-modal.show{display:flex}
+    .project-dialog{position:relative;width:min(100%,520px);max-height:min(88vh,760px);overflow:auto;border:1px solid #344253;border-radius:17px;background:#111a26;box-shadow:0 25px 90px #000a;animation:projectModalIn .2s ease}
+    @keyframes projectModalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+    .modal-preview{height:175px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#334538,#142131 70%);border-bottom:1px solid var(--border)}
+    .modal-preview-icon{font-size:52px;filter:drop-shadow(0 8px 14px #0008)}
+    .modal-close{position:absolute;right:12px;top:12px;width:32px;height:32px;border:1px solid #526071;border-radius:8px;background:#0b131dcc;color:#fff;cursor:pointer}
+    .modal-body{padding:21px}
+    .modal-category{font-size:9px;font-weight:850;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+    .modal-title{font-size:23px;letter-spacing:-.045em;font-weight:900;margin:6px 0}
+    .modal-description{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0 17px}
+    .modal-subhead{font-size:10px;font-weight:850;letter-spacing:.08em;margin:16px 0 8px}
+    .modal-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .modal-feature{padding:9px;border:1px solid #283747;border-radius:7px;background:#172331;color:#c5d0dc;font-size:10px}
+    .modal-actions{display:flex;gap:9px;margin-top:20px}
+    .modal-actions a{flex:1;display:flex;align-items:center;justify-content:center;min-height:39px;border-radius:8px;text-decoration:none;font-size:10px;font-weight:850;background:var(--accent);color:#101609}
+    .modal-actions a.secondary{background:#1b2836;color:#e6edf5;border:1px solid #354456}
+    body.modal-open{overflow:hidden}
+    @media(max-width:650px){
+      .project-toolbar{align-items:stretch}
+      .project-filters{width:100%}
+      .filter-chip{padding:7px 9px;font-size:9px}
+      .project-preview{height:130px}
+      .project-card-body{padding:12px}
+      .project-title-row .name{font-size:13px}
+      .project-card-body .desc{font-size:10px}
+    }
+    @media(max-width:390px){.project-filters{gap:5px}.filter-chip{padding:7px 8px}}
+
+    /* =========================
        RESPONSIVE
        ========================= */
     @media(max-width:900px){
@@ -779,171 +839,80 @@
     </div>
 
 
+    <div class="project-toolbar">
+      <div class="project-filters" id="projectFilters" aria-label="Filter projects">
+        <button class="filter-chip active" type="button" data-category="all">All</button>
+        <button class="filter-chip" type="button" data-category="AI &amp; Automation">AI &amp; Automation</button>
+        <button class="filter-chip" type="button" data-category="Engineering">Engineering</button>
+        <button class="filter-chip" type="button" data-category="Portfolio">Portfolio</button>
+        <button class="filter-chip" type="button" data-category="Personal">Personal</button>
+      </div>
+    </div>
+
     <section class="grid" id="projectGrid" aria-label="Web projects">
-
-      <!-- AI VIDEO SUMMARIZER -->
-      <article
-        class="card"
-        data-search="ai video summarizer ai video intelligence video transcript"
-      >
-        <div>
-          <div class="icon">🤖</div>
-
-          <div class="name">
-            AI Video Summarizer
-          </div>
-
-          <div class="desc">
-            Transform online videos into structured insights.
-          </div>
-        </div>
-
-        <div class="card-bottom">
-          <span class="type">AI · TOOL</span>
-
-          <a
-            class="open"
-            href="https://hendriseptian.github.io/ai-video-summarizer/"
-            target="_blank"
-            rel="noopener"
-          >
-            Open ↗
-          </a>
-        </div>
+      <article class="card" tabindex="0" role="button" data-category="AI &amp; Automation" data-name="AI Video Summarizer"
+        data-search="ai video summarizer ai video intelligence transcript python fastapi cloudflare"
+        data-url="https://hendriseptian.github.io/ai-video-summarizer/" data-github="https://github.com/hendriseptian/ai-video-summarizer"
+        data-icon="🤖" data-desc="Transform online videos into structured insights, summaries, and useful information."
+        data-tech="Python|FastAPI|Cloudflare AI" data-features="Video summarization|AI-powered insights|Structured output|Web interface">
+        <div class="project-preview"><span class="preview-label">AI TOOL</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>VIDEO SUMMARY</span></div><div class="preview-line"></div><div class="preview-content"><div class="preview-block wide"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">🤖</div><div class="name">AI Video Summarizer</div></div><div class="desc">Transform online videos into structured insights.</div><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Cloudflare AI</span></div><div class="card-bottom"><span class="type">AI · AUTOMATION</span><button class="open" type="button">Details ↗</button></div></div>
       </article>
 
-
-      <!-- ENGINEERING PORTFOLIO -->
-      <article
-        class="card"
-        data-search="engineering portfolio mechanical engineering portfolio"
-      >
-        <div>
-          <div class="icon">⚙️</div>
-
-          <div class="name">
-            Engineering Portfolio
-          </div>
-
-          <div class="desc">
-            Mechanical engineering portfolio, projects, skills, and professional work.
-          </div>
-        </div>
-
-        <div class="card-bottom">
-          <span class="type">PORTFOLIO</span>
-
-          <a
-            class="open"
-            href="https://hendriseptian.github.io/engineering-portfolio/"
-            target="_blank"
-            rel="noopener"
-          >
-            Open ↗
-          </a>
-        </div>
+      <article class="card" tabindex="0" role="button" data-category="Portfolio" data-name="Engineering Portfolio"
+        data-search="engineering portfolio mechanical engineering cad design skills"
+        data-url="https://hendriseptian.github.io/engineering-portfolio/" data-github="https://github.com/hendriseptian/engineering-portfolio"
+        data-icon="⚙️" data-desc="A professional portfolio presenting mechanical engineering experience, projects, skills, and technical work."
+        data-tech="Mechanical Engineering|CAD|Design" data-features="Professional profile|Engineering projects|Technical skills|Career portfolio">
+        <div class="project-preview" style="background:linear-gradient(135deg,#233143,#182b30)"><span class="preview-label">PORTFOLIO</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>ENGINEERING PORTFOLIO</span></div><div class="preview-content"><div class="preview-block" style="height:47px"></div><div class="preview-block"></div><div class="preview-block wide"></div></div></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">⚙️</div><div class="name">Engineering Portfolio</div></div><div class="desc">Mechanical engineering portfolio, projects, skills, and professional work.</div><div class="tech-tags"><span class="tech-tag">Mechanical</span><span class="tech-tag">CAD</span><span class="tech-tag">Design</span></div><div class="card-bottom"><span class="type">PORTFOLIO</span><button class="open" type="button">Details ↗</button></div></div>
       </article>
 
-
-      <!-- PDF TO DWG -->
-      <article
-        class="card"
-        data-search="pdf dwg converter engineering drawing cad"
-      >
-        <div>
-          <div class="icon">📐</div>
-
-          <div class="name">
-            PDF → DWG
-          </div>
-
-          <div class="desc">
-            Convert technical drawing PDFs into editable CAD files.
-          </div>
-        </div>
-
-        <div class="card-bottom">
-          <span class="type">ENGINEERING · TOOL</span>
-
-          <a
-            class="open"
-            href="https://hendriseptian.github.io/pdf-to-dwg/"
-            target="_blank"
-            rel="noopener"
-          >
-            Open ↗
-          </a>
-        </div>
+      <article class="card" tabindex="0" role="button" data-category="Engineering" data-name="PDF → DWG"
+        data-search="pdf dwg converter engineering drawing cad python pymupdf ezdxf"
+        data-url="https://hendriseptian.github.io/pdf-to-dwg/" data-github="https://github.com/hendriseptian/pdf-to-dwg"
+        data-icon="📐" data-desc="Convert technical drawing PDFs into editable CAD files for engineering workflows."
+        data-tech="Python|PyMuPDF|ezdxf|CAD" data-features="PDF processing|Vector extraction|DXF conversion|CAD workflow">
+        <div class="project-preview" style="background:linear-gradient(130deg,#302b42,#172b39)"><span class="preview-label">ENGINEERING TOOL</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>PDF TO CAD</span></div><div class="preview-content"><div class="preview-block wide" style="height:43px;background:repeating-linear-gradient(0deg,#203b4b 0 1px,transparent 1px 8px)"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">📐</div><div class="name">PDF → DWG</div></div><div class="desc">Convert technical drawing PDFs into editable CAD files.</div><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">PyMuPDF</span><span class="tech-tag">ezdxf</span></div><div class="card-bottom"><span class="type">ENGINEERING · TOOL</span><button class="open" type="button">Details ↗</button></div></div>
       </article>
 
-      <!-- PERSONAL VAULT -->
-      <article
-        class="card"
-        data-search="personal storage personal storage private file storage documents project files"
-      >
-        <div>
-          <div class="icon">🗄️</div>
-
-          <div class="name">
-            Personal Storage
-          </div>
-
-          <div class="desc">
-            Private file storage for personal documents and project files.
-          </div>
-        </div>
-
-        <div class="card-bottom">
-          <span class="type">PERSONAL · STORAGE</span>
-
-          <a
-            class="open"
-            href="https://hendriseptian.github.io/personal-storage/"
-            target="_blank"
-            rel="noopener"
-          >
-            Open ↗
-          </a>
-        </div>
+      <article class="card" tabindex="0" role="button" data-category="Personal" data-name="Personal Storage"
+        data-search="personal storage private file storage documents cloudflare d1 kv telegram"
+        data-url="https://hendriseptian.github.io/personal-storage/" data-github="https://github.com/hendriseptian/personal-storage"
+        data-icon="🗄️" data-desc="Private file storage for personal documents, project files, and a structured digital archive."
+        data-tech="Cloudflare|D1|KV|Telegram" data-features="Private file storage|Folder management|Telegram sync|File archive">
+        <div class="project-preview" style="background:linear-gradient(130deg,#332d49,#172a37)"><span class="preview-label">PERSONAL STORAGE</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>MY FILES</span></div><div class="preview-content"><div class="preview-block"></div><div class="preview-block"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">🗄️</div><div class="name">Personal Storage</div></div><div class="desc">Private file storage for personal documents and project files.</div><div class="tech-tags"><span class="tech-tag">Cloudflare</span><span class="tech-tag">D1</span><span class="tech-tag">Telegram</span></div><div class="card-bottom"><span class="type">PERSONAL · STORAGE</span><button class="open" type="button">Details ↗</button></div></div>
       </article>
 
-
-      <!-- ASSET REGISTER EXTRACTOR -->
-      <article
-        class="card"
-        data-search="asset register extractor engineering asset data psv pv datasheet document extraction"
-      >
-        <div>
-          <div class="icon">📋</div>
-
-          <div class="name">
-            Asset Register Extractor
-          </div>
-
-          <div class="desc">
-            Extract and organize engineering asset register data from technical documents.
-          </div>
-        </div>
-
-        <div class="card-bottom">
-          <span class="type">ENGINEERING · AI TOOL</span>
-
-          <a
-            class="open"
-            href="https://hendriseptian.github.io/asset-register-extractor/dashboard.html"
-            target="_blank"
-            rel="noopener"
-          >
-            Open ↗
-          </a>
-        </div>
+      <article class="card" tabindex="0" role="button" data-category="Engineering" data-name="Asset Register Extractor"
+        data-search="asset register extractor engineering asset data psv pv datasheet document extraction ai ocr gemini cloudflare"
+        data-url="https://hendriseptian.github.io/asset-register-extractor/dashboard.html" data-github="https://github.com/hendriseptian/asset-register-extractor"
+        data-icon="📋" data-desc="Extract and organize engineering asset register data from technical documents."
+        data-tech="AI / OCR|Gemini|Cloudflare" data-features="Document extraction|OCR processing|Asset register mapping|Excel export">
+        <div class="project-preview" style="background:linear-gradient(130deg,#3a3026,#1a2d39)"><span class="preview-label">ENGINEERING · AI</span><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>ASSET REGISTER</span></div><div class="preview-content"><div class="preview-block wide" style="height:13px"></div><div class="preview-block wide" style="height:27px;background:repeating-linear-gradient(90deg,#233e4b 0 1px,transparent 1px 34px)"></div><div class="preview-block"></div><div class="preview-block"></div></div></div></div>
+        <div class="project-card-body"><div class="project-title-row"><div class="icon">📋</div><div class="name">Asset Register Extractor</div></div><div class="desc">Extract and organize engineering asset register data from technical documents.</div><div class="tech-tags"><span class="tech-tag">AI / OCR</span><span class="tech-tag">Gemini</span><span class="tech-tag">Cloudflare</span></div><div class="card-bottom"><span class="type">ENGINEERING · AI TOOL</span><button class="open" type="button">Details ↗</button></div></div>
       </article>
-
     </section>
 
 
     <div class="empty" id="emptyState">
       No projects found. Try another search.
+    </div>
+
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="project-dialog">
+        <div class="modal-preview"><button class="modal-close" id="modalClose" type="button" aria-label="Close details">✕</button><div class="modal-preview-icon" id="modalIcon">⚙️</div></div>
+        <div class="modal-body">
+          <div class="modal-category" id="modalCategory">PROJECT</div>
+          <h3 class="modal-title" id="modalTitle">Project title</h3>
+          <p class="modal-description" id="modalDescription"></p>
+          <div class="modal-subhead">TECHNOLOGIES</div><div class="tech-tags" id="modalTech"></div>
+          <div class="modal-subhead">KEY FEATURES</div><div class="modal-feature-grid" id="modalFeatures"></div>
+          <div class="modal-actions"><a id="modalOpen" href="#" target="_blank" rel="noopener">Open Project ↗</a><a class="secondary" id="modalGithub" href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </div>
     </div>
 
   </main>
@@ -1162,33 +1131,95 @@
     });
 
     const input = document.getElementById("searchInput");
-    const cards = [...document.querySelectorAll(".card")];
+    const cards = [...document.querySelectorAll("#projectGrid .card")];
     const count = document.getElementById("projectCount");
     const empty = document.getElementById("emptyState");
+    const filters = document.getElementById("projectFilters");
+    const modal = document.getElementById("projectModal");
+    let activeCategory = "all";
+    let selectedCard = null;
 
     function filterProjects(){
       const query = input.value.trim().toLowerCase();
       let visible = 0;
-
       cards.forEach(card => {
-        const text = card.dataset.search || "";
-        const match = !query || text.includes(query);
-
-        card.style.display = match ? "" : "none";
-
-        if(match){
-          visible++;
-        }
+        const text = (card.dataset.search || "").toLowerCase();
+        const categoryMatch = activeCategory === "all" || card.dataset.category === activeCategory;
+        const searchMatch = !query || text.includes(query);
+        const show = categoryMatch && searchMatch;
+        card.style.display = show ? "" : "none";
+        if(show) visible++;
       });
-
-      count.textContent =
-        `${visible} ${visible === 1 ? "project" : "projects"}`;
-
-      empty.style.display =
-        visible ? "none" : "block";
+      count.textContent = `${visible} ${visible === 1 ? "project" : "projects"}`;
+      empty.style.display = visible ? "none" : "block";
     }
 
     input.addEventListener("input", filterProjects);
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if(!button) return;
+      activeCategory = button.dataset.category;
+      filters.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("active", chip === button));
+      filterProjects();
+    });
+
+    function showProjectDetails(card){
+      selectedCard = card;
+      document.getElementById("modalIcon").textContent = card.dataset.icon;
+      document.getElementById("modalCategory").textContent = card.dataset.category;
+      document.getElementById("modalTitle").textContent = card.dataset.name;
+      document.getElementById("modalDescription").textContent = card.dataset.desc;
+      const tech = document.getElementById("modalTech");
+      tech.replaceChildren();
+      (card.dataset.tech || "").split("|").filter(Boolean).forEach(label => {
+        const tag = document.createElement("span");
+        tag.className = "tech-tag";
+        tag.textContent = label;
+        tech.appendChild(tag);
+      });
+      const features = document.getElementById("modalFeatures");
+      features.replaceChildren();
+      (card.dataset.features || "").split("|").filter(Boolean).forEach(label => {
+        const item = document.createElement("div");
+        item.className = "modal-feature";
+        item.textContent = "✓ " + label;
+        features.appendChild(item);
+      });
+      document.getElementById("modalOpen").href = card.dataset.url;
+      document.getElementById("modalGithub").href = card.dataset.github;
+      modal.classList.add("show");
+      document.body.classList.add("modal-open");
+      document.getElementById("modalClose").focus();
+    }
+
+    function closeProjectDetails(){
+      modal.classList.remove("show");
+      document.body.classList.remove("modal-open");
+      selectedCard = null;
+    }
+
+    cards.forEach(card => {
+      card.addEventListener("click", event => {
+        if(event.target.closest("a")) return;
+        showProjectDetails(card);
+      });
+      card.addEventListener("keydown", event => {
+        if(event.key === "Enter" || event.key === " "){
+          if(event.target === card){event.preventDefault();showProjectDetails(card);}
+        }
+      });
+      card.querySelector(".open").addEventListener("click", event => {
+        event.stopPropagation();
+        showProjectDetails(card);
+      });
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeProjectDetails);
+    modal.addEventListener("click", event => {if(event.target === modal) closeProjectDetails();});
+    document.addEventListener("keydown", event => {
+      if(event.key === "Escape" && modal.classList.contains("show")) closeProjectDetails();
+    });
+
   </script>
 
 </body>
